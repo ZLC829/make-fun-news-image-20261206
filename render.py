@@ -106,12 +106,12 @@ def card(draw, img, box, asset, kicker, status, status_color, headline,
 
 LEADS = [
     ("riyadh", "RIYADH, SAUDI ARABIA", "TODAY 6 DEC", RED,
-     "Saudi defences down Houthi drones aimed at Riyadh",
+     "Coalition says Houthi drones downed over Riyadh",
      "Coalition says air defences intercepted two drones early Sunday, "
      "after Saturday's missile and drone attacks and a hit on Farasan port.",
      "6 DEC 2026 - Coalition / Arab News / Gulf News"),
     ("gambia", "THE GAMBIA", "TODAY 6 DEC", RED,
-     "Barrow leads Gambia count with 49% in partial results",
+     "Barrow leads Gambia count, 49% of votes counted",
      "At 03:00 GMT, 18.87% reported: Barrow 35,252 votes, Darboe 29.81%, "
      "Bensouda 15.06%. Marble ballots; official result expected Sunday.",
      "6 DEC 2026 - Alkamba Times / IEC reporting"),
@@ -123,7 +123,7 @@ LEADS = [
 ]
 
 SMALL = [
-    ("hormuz", "STRAIT OF HORMUZ", "CLAIM 5 DEC", GOLD,
+    ("hormuz", "STRAIT OF HORMUZ", "REPORTED 6 DEC", GOLD,
      "Iran claims 5 tankers exploded in Hormuz",
      "IRGC said Saturday five 'violating' tankers burned during ship-to-ship "
      "transfers. AP could not verify; no ships named.",
@@ -159,11 +159,11 @@ SMALL = [
      "camps, a 5-year-old drowned earlier this week.",
      "6 DEC 2026 - UN / Al Jazeera / WHO"),
     ("nigeria", "PLATEAU, NIGERIA", "REPORTED 6 DEC", TEAL,
-     "Reported Plateau toll rises to 62 killed",
+     "Sunday papers put Plateau toll at 62 killed",
      "Sunday papers cite local group: 62 dead, 1,000+ houses burnt in "
      "3-4 Dec attacks. Police have not confirmed the toll.",
      "6 DEC 2026 - Punch / ThisDay / Reuters"),
-    ("mi6", "DOHA / LONDON", "CLAIM 5 DEC", GOLD,
+    ("mi6", "DOHA / LONDON", "REPORTED 6 DEC", GOLD,
      "MI6 chief claims 600,000 Russian troops killed",
      "Metreweli said Saturday Russia lost over 600,000 killed and 1.6m "
      "casualties in Ukraine, gaining 0.3% of land in 2026.",
