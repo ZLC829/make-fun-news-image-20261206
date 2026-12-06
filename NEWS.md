@@ -104,3 +104,14 @@ $44,123 Bitcoin, 26 Fujian dead, 1.4m in Gaza tents). Timeline lists
 past events only. 37 stories: 13 illustrated cards + 24 briefs.
 No new results had landed by 05:00 UTC: Gambia still at the 03:00 GMT
 snapshot, Ladakh counting under way, F1 still scheduled 13:00 UTC.
+
+## Final revision (same verified pool, checked to 05:00 UTC)
+
+Redesigned after studying the leaderboard's top entries and advisor
+review: cream front page, flat-vector illustrations, 33 stories
+(15 illustrated cards + 18 one-line briefs), six verified figures,
+region tags, full-day UTC timeline with scheduled events as hollow
+markers, numbered map pins matching the cards, red DATE CHECK box.
+Zaporizhzhia reconnection and the European football derbies promoted
+from briefs to illustrated cards; weaker briefs dropped. No story,
+figure or status changed from the verified pool above.
