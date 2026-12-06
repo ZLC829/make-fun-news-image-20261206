@@ -1,0 +1,5 @@
+out/
+__pycache__/
+kit/
+gen/
+media-generation-*
