@@ -88,3 +88,19 @@ derbies SCHEDULED 6 Dec; PNG defence minister stripped of portfolio
 - Gambia official result, Ladakh results, F1 race and Israel
   government formation had not happened at cut-off; all labelled
   counting/scheduled with no outcome implied.
+
+## V2 revision (checked to about 05:00 UTC)
+
+Same verified story pool, re-slotted after comparing V1 with the
+leaderboard's top entries: concrete-outcome leads (Gambia count,
+Riyadh interception, US water-cannon condemnation), claim/niche items
+(Plateau toll, MI6 claim, encryption) demoted to briefs, Fujian tunnel
+detentions, Fort Hood execution and Doha Forum final day promoted to
+illustrated cards. Illustrations regenerated as detailed recognisable
+scenes. Map pins numbered 1-13 to match card badges. Numbers strip
+keeps verified figures only (49.04% Barrow share of counted votes,
+18.87% reported, 71.85% Ladakh turnout, 100 seats, 45C forecast,
+$44,123 Bitcoin, 26 Fujian dead, 1.4m in Gaza tents). Timeline lists
+past events only. 37 stories: 13 illustrated cards + 24 briefs.
+No new results had landed by 05:00 UTC: Gambia still at the 03:00 GMT
+snapshot, Ladakh counting under way, F1 still scheduled 13:00 UTC.

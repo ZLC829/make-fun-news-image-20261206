@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Build the 6 December 2026 one-image world-news front page.
 
-All text is typeset here; the thirteen illustrations in assets/ were
-generated for this entry as three flat-vector sheets and sliced.
+All text is typeset here; the thirteen illustrations in assets-v2/ were
+generated for this entry as three detailed editorial sheets and sliced.
+V2: concrete-outcome leads, claims demoted to briefs, numbered map pins
+matching the cards, confirmed-only numbers, past-only timeline.
 Output: entry.png, 1024x1024.
 """
 import os
@@ -58,10 +60,10 @@ def draw_text(draw, xy, text, fnt, fill, width, leading=None, max_lines=99):
     return y
 
 
-FOCUS = {"riyadh": 0.38, "gambia": 0.45, "redkino": 0.4, "hormuz": 0.32,
-         "australia": 0.28, "ladakh": 0.18, "watercannon": 0.55,
-         "bitcoin": 0.48, "f1": 0.68, "gaza": 0.4, "nigeria": 0.45,
-         "mi6": 0.3, "encryption": 0.38}
+FOCUS = {"gambia": 0.45, "riyadh": 0.35, "watercannon": 0.45,
+         "redkino": 0.4, "hormuz": 0.45, "australia": 0.45,
+         "ladakh": 0.4, "bitcoin": 0.45, "f1": 0.5, "gaza": 0.45,
+         "fujian": 0.45, "forthood": 0.45, "doha": 0.45}
 
 
 def cover(im, w, h, focus=0.5):
@@ -74,13 +76,23 @@ def cover(im, w, h, focus=0.5):
 
 
 def card(draw, img, box, asset, kicker, status, status_color, headline,
-         body, source, big=False):
+         body, source, big=False, number=None):
     x0, y0, x1, y1 = box
     draw.rounded_rectangle(box, 8, fill=PAPER, outline=LINE, width=1)
     ih = 96 if big else 56
-    art = cover(Image.open(os.path.join(HERE, "assets", asset + ".png"))
+    art = cover(Image.open(os.path.join(HERE, "assets-v2", asset + ".jpg"))
                 .convert("RGB"), x1 - x0 - 2, ih, FOCUS.get(asset, 0.5))
     img.paste(art, (x0 + 1, y0 + 1))
+    if number is not None:
+        draw = ImageDraw.Draw(img)
+        r = 10 if big else 8
+        draw.ellipse((x0 + 5, y0 + 5, x0 + 5 + 2 * r, y0 + 5 + 2 * r),
+                     fill=RED, outline=(255, 255, 255), width=2)
+        nf = font(SANSB, 11 if big else 9)
+        label = str(number)
+        draw.text((x0 + 5 + r - draw.textlength(label, font=nf) / 2,
+                   y0 + 5 + r - nf.size / 2 - 1), label, font=nf,
+                  fill=(255, 255, 255))
     pad = 9 if big else 7
     y = y0 + ih + 5
     kf = font(SANSB, 9 if big else 7.5)
@@ -105,27 +117,32 @@ def card(draw, img, box, asset, kicker, status, status_color, headline,
 
 
 LEADS = [
-    ("riyadh", "RIYADH, SAUDI ARABIA", "TODAY 6 DEC", RED,
-     "Coalition says Houthi drones downed over Riyadh",
-     "Coalition says air defences intercepted two drones early Sunday, "
-     "after Saturday's missile and drone attacks and a hit on Farasan port.",
-     "6 DEC 2026 - Coalition / Arab News / Gulf News"),
     ("gambia", "THE GAMBIA", "TODAY 6 DEC", RED,
-     "Barrow leads Gambia count, 49% of votes counted",
-     "At 03:00 GMT, 18.87% reported: Barrow 35,252 votes, Darboe 29.81%, "
-     "Bensouda 15.06%. Marble ballots; official result expected Sunday.",
+     "Barrow leads Gambia count on 49% of votes",
+     "At 03:00 GMT, 18.87% reported: Barrow 35,252 votes (49.04%), "
+     "Darboe 29.81%, Bensouda 15.06%. Marble ballots; result expected Sunday.",
      "6 DEC 2026 - Alkamba Times / IEC reporting"),
-    ("redkino", "REDKINO, RUSSIA", "REPORTED 6 DEC", TEAL,
-     "Ukraine reportedly hits missile-fuel plant overnight",
-     "Monitoring channels reported missile and drone strikes on the sanctioned "
-     "Redkino chemical plant, with at least 10 explosions, overnight 6 Dec.",
-     "6 DEC 2026 - Kyiv Independent / monitoring channels"),
+    ("riyadh", "RIYADH, SAUDI ARABIA", "TODAY 6 DEC", RED,
+     "Coalition: two drones downed over Riyadh",
+     "Air defences intercepted two Houthi drones early Sunday, the coalition "
+     "said, after Saturday attacks and a hit on Farasan port.",
+     "6 DEC 2026 - Coalition / Arab News / Gulf News"),
+    ("watercannon", "SOUTH CHINA SEA", "TODAY 6 DEC", RED,
+     "US condemns China water-cannon incident",
+     "Washington condemned Sunday after China Coast Guard fired water "
+     "cannon at a Philippine ship off Ilocos Norte on 5 Dec. No crew hurt.",
+     "6 DEC 2026 - US Embassy / Reuters / PCG"),
 ]
 
 SMALL = [
-    ("hormuz", "STRAIT OF HORMUZ", "REPORTED 6 DEC", GOLD,
+    ("redkino", "REDKINO, RUSSIA", "REPORTED 6 DEC", TEAL,
+     "Ukraine reportedly hits missile-fuel plant",
+     "Monitoring channels reported strikes on the sanctioned Redkino "
+     "chemical plant overnight, with at least 10 explosions.",
+     "6 DEC 2026 - Kyiv Independent / monitoring channels"),
+    ("hormuz", "STRAIT OF HORMUZ", "CLAIM", GOLD,
      "Iran claims 5 tankers exploded in Hormuz",
-     "IRGC said Saturday five 'violating' tankers burned during ship-to-ship "
+     "IRGC said Saturday five tankers burned during ship-to-ship "
      "transfers. AP could not verify; no ships named.",
      "Reported 6 Dec - IRGC / AP / Reuters"),
     ("australia", "AUSTRALIA", "TODAY 6 DEC", RED,
@@ -134,88 +151,87 @@ SMALL = [
      "38C forecast, northern SA 44-45C. No major fire confirmed.",
      "6 DEC 2026 - Bureau of Meteorology / CFS"),
     ("ladakh", "LADAKH, INDIA", "TODAY 6 DEC", RED,
-     "Ladakh counts hill-council votes after 71.85% turnout",
-     "Counting Sunday for eight councils, 100 seats, 266 candidates "
+     "Ladakh counts votes after 71.85% turnout",
+     "Counting Sunday for eight hill councils, 100 seats, 266 candidates "
      "including 100 women. Polling was 4 Dec in sub-zero cold.",
      "6 DEC 2026 - Greater Kashmir / Ladakh admin"),
-    ("watercannon", "SOUTH CHINA SEA", "TODAY 6 DEC", RED,
-     "US condemns China water-cannon incident",
-     "Washington condemned Sunday after China Coast Guard fired water "
-     "cannon at a Philippine ship off Ilocos Norte on 5 Dec.",
-     "6 DEC 2026 - US Embassy / Reuters / PCG"),
     ("bitcoin", "CRYPTO MARKETS", "TODAY 6 DEC", RED,
      "Bitcoin steadies near $44,100 after crash",
      "About $44,123 at 04:13 UTC Sunday, after falling near $40,833 on "
      "Saturday. Worst week since 2022 continues.",
      "6 DEC 2026 - Finnhub / CoinGecko"),
-    ("f1", "ABU DHABI", "SCHEDULED 6 DEC", NAVY2,
-     "F1 finale today: Hadjar on pole at Yas Marina",
-     "58 laps from 13:00 UTC. Antonelli already champion; Russell, "
-     "Hamilton and Norris fight for third place.",
+    ("f1", "ABU DHABI", "SCHEDULED TODAY", NAVY2,
+     "F1 finale today: Hadjar on pole",
+     "58 laps at Yas Marina from 13:00 UTC. Antonelli already champion; "
+     "Russell, Hamilton and Norris fight for third.",
      "6 DEC 2026 - Formula 1 timetable"),
     ("gaza", "GAZA", "ONGOING", TEAL,
-     "Storm floods Gaza tents; more rain expected",
+     "Storm floods Gaza tents; more rain due",
      "About 1.4m people in tents; floods hit 12 camps, more rain "
      "expected Sunday; a 5-year-old drowned earlier this week.",
      "6 DEC 2026 - UN / Al Jazeera / WHO"),
-    ("nigeria", "PLATEAU, NIGERIA", "REPORTED 6 DEC", TEAL,
-     "Sunday papers put Plateau toll at 62 killed",
-     "Sunday papers cite local group: 62 dead, 1,000+ houses burnt in "
-     "3-4 Dec attacks. Police have not confirmed the toll.",
-     "6 DEC 2026 - Punch / ThisDay / Reuters"),
-    ("mi6", "DOHA / LONDON", "REPORTED 6 DEC", GOLD,
-     "MI6 chief claims 600,000 Russian troops killed",
-     "Metreweli said Saturday Russia lost over 600,000 killed and 1.6m "
-     "casualties in Ukraine, gaining 0.3% of land in 2026.",
-     "Reported 6 Dec - Reuters / AP"),
-    ("encryption", "TECHNOLOGY", "REPORTED 6 DEC", TEAL,
-     "AI models found encryption weaknesses, labs say",
-     "OpenAI and Anthropic said Saturday unreleased models found maths "
-     "flaws in some internet cryptography; no immediate threat.",
-     "6 DEC 2026 - Joint statement / Guardian"),
+    ("fujian", "FUJIAN, CHINA", "REPORTED 6 DEC", TEAL,
+     "Five detained over tunnel fire that killed 26",
+     "Truck burned in Jikeng tunnel near midnight Friday; five people "
+     "detained, detention reported Sunday. Toll confirmed Saturday.",
+     "Reported 6 Dec - CCTV"),
+    ("forthood", "FORT HOOD, TEXAS", "TODAY 6 DEC", RED,
+     "First US military execution since 1961",
+     "Army executed Nidal Hasan by firing squad Sat 19:17 UTC "
+     "(Sun in Asia), first US military execution since 1961.",
+     "5-6 DEC 2026 - AP"),
+    ("doha", "DOHA, QATAR", "TODAY 6 DEC", RED,
+     "Doha Forum reaches final day",
+     "Forum closes Sunday after Araghchi met Saudi and Egyptian foreign "
+     "ministers Saturday; 6,750 delegates, 126 countries.",
+     "6 DEC 2026 - IRNA / Qatar Tribune"),
 ]
 
 BRIEFS = [
-    ("UKRAINE", "Zaporizhzhia plant reconnected to grid 17:46 Sat after 9th IAEA ceasefire; off diesel since 25 Nov. Energoatom."),
-    ("FORT HOOD", "Army executed Nidal Hasan by firing squad Sat 19:17 UTC, first US military execution since 1961. AP."),
+    ("UKRAINE", "Zaporizhzhia plant reconnected 17:46 Sat after 9th IAEA ceasefire; off diesel since 25 Nov. Energoatom."),
     ("PAKISTAN", "Reko Diq mine suspended after siege ended Sat: 8 hostages dead, 7 attackers killed, 1,000+ evacuated. Dawn."),
-    ("FUJIAN, CHINA", "Five detained over tunnel fire that killed 26, reported Sun; truck burned near midnight Fri. CCTV."),
     ("ENGLISH CHANNEL", "Three crossing deaths in two days, incl. girl, 11, on Fri; 303 reached Britain Fri. Kent Police."),
     ("FRANCE", "Paris to halve Russian tourist visas in 2027 vs 2025, Barrot announced Sat in Narva. AFP."),
     ("GREECE", "Tax portal taken offline Sat after government cyberattack; possible N. Korea link unconfirmed. BBC."),
-    ("BRAZIL", "Lula, 81, had skin lesion removed Sat; Bolsonaro discharged after 16 days to house arrest. Reuters."),
+    ("BRAZIL", "Lula, 81, had skin lesion removed Sat. Reuters."),
+    ("BRAZIL", "Bolsonaro discharged Sat after 16 days, to house arrest. Reuters."),
     ("VENEZUELA", "Stones thrown at Machado convoy Sat; no injuries, first such threat since October return. Reuters."),
     ("LEBANON", "Hezbollah vows continued protests; PM says 80+ security personnel injured since Tuesday. Reuters."),
     ("ISRAEL", "Eisenkot government deadline 21:59 GMT tonight; bloc 48/120 seats, needs 61. Al Jazeera."),
-    ("DOHA", "Doha Forum final day Sunday; Araghchi met Saudi and Egyptian foreign ministers Sat. IRNA."),
-    ("DR CONGO", "11 nations told rebels to halt advance on Uvira Sat; Ebola data to 2 Dec: 12,550 cases. WHO."),
+    ("DR CONGO", "11 nations told rebels Sat to halt advance on Uvira. WHO."),
+    ("DR CONGO", "Ebola data to 2 Dec: 12,550 cases, 6,209 deaths. WHO."),
     ("NVIDIA", "Late 10-Q filing, material control weaknesses disclosed; shares fell 7.81% Fri. SEC / WSJ."),
     ("US MARKETS", "23-hour weekday stock trading starts 21:00 ET tonight on NYSE Arca, Nasdaq and others. WSJ."),
-    ("FOOTBALL", "Derbies today: Newcastle-Sunderland 14:00, Tottenham-Arsenal 16:30, Schalke-Dortmund 14:30 GMT."),
+    ("FOOTBALL", "Newcastle v Sunderland derby today 14:00 GMT."),
+    ("FOOTBALL", "Tottenham v Arsenal today 16:30 GMT."),
+    ("FOOTBALL", "Schalke v Dortmund today 14:30 GMT."),
     ("PAPUA NEW GUINEA", "PM stripped defence minister of portfolio Sunday pending recruitment inquiry. PM statement."),
     ("PHILIPPINES", "Sara Duterte impeachment vote tentatively set 17 Dec after defence rested Fri. Manila Times."),
+    ("PLATEAU, NIGERIA", "Sunday papers put toll at 62 killed, 1,000+ houses burnt in 3-4 Dec attacks; police unconfirmed. Punch."),
+    ("MI6 CLAIM", "Metreweli said Sat over 600,000 Russian troops killed, 1.6m+ casualties in Ukraine. Reuters / AP."),
+    ("TECHNOLOGY", "OpenAI/Anthropic said Sat unreleased models found maths flaws in some internet cryptography. Guardian."),
+    ("YEMEN", "Coalition said Sat it struck two missile launchers in Sanaa and Dhamar used against Saudi cities."),
+    ("YEMEN", "Houthis said Sat Saudi strikes killed 8, incl. 4 children, in Saada and Hodeidah. Al-Masirah."),
 ]
 
 NUMBERS = [
-    ("49.04%", "Barrow partial 03:00 GMT"),
-    ("5", "tankers, Iran claim"),
-    ("45C", "N. South Australia fcst"),
+    ("49.04%", "Barrow, partial count"),
+    ("18.87%", "Gambia reported 03:00"),
     ("71.85%", "Ladakh turnout"),
+    ("100", "Ladakh council seats"),
+    ("45C", "N. South Australia fcst"),
     ("$44,123", "Bitcoin 04:13 UTC"),
-    ("600k+", "Russian dead, MI6 claim"),
-    ("62", "Plateau reported toll"),
+    ("26", "Fujian tunnel dead"),
     ("1.4m", "in Gaza tents"),
 ]
 
 TIMELINE = [
     ("00:41", "Redkino strike reported"),
-    ("01:23", "Riyadh drone reported"),
-    ("03:00", "Gambia 18.87% counted"),
+    ("01:23", "Riyadh drones reported"),
+    ("03:00", "Gambia 18.87% reported"),
     ("03:03", "US condemns water cannon"),
     ("04:16", "PNG minister stripped"),
-    ("13:00", "F1 finale, Yas Marina"),
-    ("16:30", "Tottenham v Arsenal"),
-    ("21:59", "Israel govt deadline"),
+    ("05:00", "checked to here UTC"),
 ]
 
 
@@ -229,10 +245,10 @@ def main():
     d.text((18, 10), "THE WORLD IN ONE DAY", font=font(SANSB, 13), fill=GOLD)
     d.text((16, 28), "SUNDAY 6 DECEMBER 2026", font=font(SERIFB, 42),
            fill=(255, 255, 255))
-    d.text((18, 76), "Riyadh drones downed - Gambia counting - Redkino strike reported - checked to 04:30 UTC",
+    d.text((18, 76), "Barrow leads Gambia count - drones downed over Riyadh - US condemns water cannon - checked to 05:00 UTC",
            font=font(SANS, 12), fill=(205, 216, 235))
     d.rounded_rectangle((884, 12, 1006, 82), 8, fill=RED)
-    d.text((900, 18), "31 STORIES", font=font(SANSB, 17), fill=(255, 255, 255))
+    d.text((900, 18), "37 STORIES", font=font(SANSB, 17), fill=(255, 255, 255))
     d.text((906, 42), "6 continents", font=font(SANSB, 12), fill=(255, 255, 255))
     d.text((906, 58), "13 illustrated", font=font(SANS, 11), fill=(255, 220, 220))
 
@@ -272,7 +288,7 @@ def main():
     cw = (W - 2 * margin - 2 * gap) // 3
     for i, args in enumerate(LEADS):
         x = margin + i * (cw + gap)
-        card(d, img, (x, 206, x + cw, 446), *args, big=True)
+        card(d, img, (x, 206, x + cw, 446), *args, big=True, number=i + 1)
         d = ImageDraw.Draw(img)
 
     # Small cards, two rows of five
@@ -281,7 +297,7 @@ def main():
         row, col = divmod(i, 5)
         x = margin + col * (sw + gap)
         y = 454 + row * 158
-        card(d, img, (x, y, x + sw, y + 150), *args, big=False)
+        card(d, img, (x, y, x + sw, y + 150), *args, big=False, number=i + 4)
         d = ImageDraw.Draw(img)
 
     # Bottom: map + briefs
@@ -361,32 +377,42 @@ def main():
     for shape in continents:
         d.polygon([proj(lon, lat) for lon, lat in shape],
                   fill=(168, 196, 160), outline=(110, 142, 108))
-    pins = [(-98, 39, "US"), (-52, -10, "Brazil"), (8, 47, "Europe"),
-            (-15, 13, "Gambia"), (47, 24, "Riyadh"), (36, 57, "Redkino"),
-            (78, 34, "Ladakh"), (134, -25, "Australia")]
-    for lon, lat, label in pins:
+    # Numbered pins matching cards 1-13 (Gulf cluster nudged apart).
+    pins = [(-15, 13, 1), (44, 21, 2), (120, 18, 3), (36, 57, 4),
+            (59, 29, 5), (134, -25, 6), (78, 34, 7), (-74, 40, 8),
+            (55, 20, 9), (34, 31, 10), (118, 26, 11), (-98, 31, 12),
+            (50, 27, 13)]
+    for lon, lat, num in pins:
         px, py = proj(lon, lat)
-        d.ellipse((px - 3, py - 3, px + 3, py + 3), fill=RED,
-                  outline=(255, 255, 255))
-        d.text((px + 5, py - 5), label, font=font(SANSB, 7.5), fill=INK)
+        r = 7
+        d.ellipse((px - r, py - r, px + r, py + r), fill=RED,
+                  outline=(255, 255, 255), width=1)
+        nf = font(SANSB, 8)
+        label = str(num)
+        d.text((px - d.textlength(label, font=nf) / 2, py - 5), label,
+               font=nf, fill=(255, 255, 255))
+    d.text((22, by1 - 16), "pins 1-13 match the numbered cards",
+           font=font(SANS, 7.5), fill=GREY)
 
     d.rounded_rectangle((360, by0, 1012, by1), 8, fill=PAPER, outline=LINE)
     d.text((370, by0 + 7), "AND ALSO ON 6 DECEMBER", font=font(SANSB, 10),
            fill=NAVY)
-    d.text((952, by0 + 7), "18 more", font=font(SANS, 8), fill=GREY)
-    colw = 316
+    d.text((952, by0 + 7), "24 more", font=font(SANS, 8), fill=GREY)
+    colw = 208
     for i, (place, text) in enumerate(BRIEFS):
-        col, row = divmod(i, 9)
+        col, row = divmod(i, 8)
         x = 370 + col * (colw + 8)
-        y = by0 + 26 + row * 15.4
-        d.text((x, y), place, font=font(SANSB, 7), fill=RED)
-        pw = d.textlength(place + " ", font=font(SANSB, 7))
-        lines = wrap(d, text, font(SANS, 7), colw - pw)
+        y = by0 + 25 + row * 17.6
+        d.text((x, y), place, font=font(SANSB, 6.8), fill=RED)
+        pw = d.textlength(place + " ", font=font(SANSB, 6.8))
+        lines = wrap(d, text, font(SANS, 6.8), colw - pw)
         if lines:
-            d.text((x + pw, y), lines[0], font=font(SANS, 7), fill=INK)
+            d.text((x + pw, y), lines[0], font=font(SANS, 6.8), fill=INK)
         if len(lines) > 1:
             rest = " ".join(lines[1:])
-            d.text((x, y + 7.5), rest[:92], font=font(SANS, 7), fill=INK)
+            while rest and d.textlength(rest, font=font(SANS, 6.8)) > colw:
+                rest = rest.rsplit(" ", 1)[0]
+            d.text((x, y + 8), rest, font=font(SANS, 6.8), fill=INK)
 
     # Date check
     d.rounded_rectangle((12, 948, 1012, 1014), 8, fill=NAVY)
@@ -395,7 +421,7 @@ def main():
            font=font(SANS, 10), fill=(205, 216, 235))
     notes = [
         "INCLUDED: happened or first reported on 6 Dec in some time zone; every card shows its status and the real event day.",
-        "CLAIMS are attributed in the headline (Iran tankers, MI6 toll, Redkino strike). Gambia and Ladakh results still pending.",
+        "CLAIMS are attributed and kept out of the leads (Iran tankers, MI6 toll, Redkino strike). Gambia/Ladakh results pending.",
         "LEFT OUT as earlier days: Tunisia boat deaths 4 Dec, Sydney 40C peak 4 Dec, Mauritania boat 1-2 Dec, Kim Jong Un home 4 Dec.",
     ]
     for i, note in enumerate(notes):

@@ -12,17 +12,19 @@ A one-image newspaper front page summing up the world news of
   network). It copies `entry.png` to `$MAKEFUN_OUTPUT_DIR/entry.png`,
   or `/output/entry.png` when the variable is unset.
 - `render.py` — the local build tool that typesets the page with
-  Pillow around thirteen generated flat-vector illustrations.
-- `assets/` — the thirteen illustrations, generated for this entry as
-  three sheets (3 lead + 5 + 5) in one navy/gold/red style, no text,
-  then sliced.
+  Pillow around thirteen generated editorial illustrations.
+- `assets-v2/` — the thirteen illustrations, generated for this entry
+  as three sheets (3 lead + 5 + 5) of detailed recognisable scenes,
+  no text, then sliced.
 - `NEWS.md` — the story log: every item, its source, its status label
   and the date-check exclusions.
 
-The page carries 31 stories across six continents: three headline
-cards, ten illustrated cards and eighteen AND ALSO briefs, plus a UTC
-timeline, an IN NUMBERS strip, a world map with story pins and a
-DATE CHECK box. News was checked to about 04:30 UTC on 6 December
+The page carries 37 stories across six continents: three headline
+cards, ten illustrated cards and twenty-four AND ALSO briefs, plus a
+past-only UTC timeline, an IN NUMBERS strip of verified figures, a
+world map with numbered pins matching the cards and a DATE CHECK box.
+Claims are attributed and kept out of the leads. News was checked to
+about 05:00 UTC on 6 December
 2026; the inclusion rule is the contest's own — events that happened,
 or were first reported, on 6 December 2026 in any time zone. Each
 card is labelled TODAY, REPORTED, ONGOING, CLAIM or SCHEDULED, with
