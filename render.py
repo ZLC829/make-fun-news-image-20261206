@@ -117,7 +117,7 @@ LEADS = [
      "6 DEC 2026 - Alkamba Times / IEC reporting"),
     ("redkino", "REDKINO, RUSSIA", "REPORTED 6 DEC", TEAL,
      "Ukraine reportedly hits missile-fuel plant overnight",
-     "Monitoring channels report missiles and drones struck the sanctioned "
+     "Monitoring channels reported missile and drone strikes on the sanctioned "
      "Redkino chemical plant, with at least 10 explosions, overnight 6 Dec.",
      "6 DEC 2026 - Kyiv Independent / monitoring channels"),
 ]
@@ -155,8 +155,8 @@ SMALL = [
      "6 DEC 2026 - Formula 1 timetable"),
     ("gaza", "GAZA", "ONGOING", TEAL,
      "Storm floods Gaza tents; more rain expected",
-     "About 1.4m people in tents or makeshift shelters; floods hit 12 "
-     "camps, a 5-year-old drowned earlier this week.",
+     "About 1.4m people in tents; floods hit 12 camps, more rain "
+     "expected Sunday; a 5-year-old drowned earlier this week.",
      "6 DEC 2026 - UN / Al Jazeera / WHO"),
     ("nigeria", "PLATEAU, NIGERIA", "REPORTED 6 DEC", TEAL,
      "Sunday papers put Plateau toll at 62 killed",
@@ -197,7 +197,7 @@ BRIEFS = [
 ]
 
 NUMBERS = [
-    ("49.04%", "Barrow, partial count"),
+    ("49.04%", "Barrow partial 03:00 GMT"),
     ("5", "tankers, Iran claim"),
     ("45C", "N. South Australia fcst"),
     ("71.85%", "Ladakh turnout"),
